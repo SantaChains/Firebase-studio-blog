@@ -19,7 +19,7 @@ export type StyleAnalyzerInput = z.infer<typeof StyleAnalyzerInputSchema>;
 
 const StyleAnalyzerOutputSchema = z.object({
   isConsistent: z.boolean().describe('Whether the quote is stylistically consistent with Yasunari Kawabata.'),
-  suggestions: z.string().describe('Suggestions to improve the quote to better match Yasunari Kawabata style.'),
+  suggestions: z.string().describe('A short, actionable suggestion to improve the quote to better match Yasunari Kawabata\'s style. This should be a single sentence.'),
 });
 export type StyleAnalyzerOutput = z.infer<typeof StyleAnalyzerOutputSchema>;
 
@@ -37,7 +37,9 @@ You will analyze the provided quote and determine if its writing style is consis
 
 Quote: {{{quote}}}
 
-Based on your analysis, determine if the quote is stylistically consistent with Kawabata's writing. Provide suggestions on how to improve the quote to better align with his style. Return the result in JSON format.
+Based on your analysis, determine if the quote is stylistically consistent with Kawabata's writing.
+If it is not consistent, provide a single, short, and actionable suggestion on how to improve the quote to better align with his style.
+Return the result in JSON format.
 `,
 });
 
