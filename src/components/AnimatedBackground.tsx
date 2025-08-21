@@ -24,23 +24,30 @@ const Petal = ({ style, id }: { style: React.CSSProperties, id: number }) => (
 
 export default function AnimatedBackground() {
   const [petals, setPetals] = useState<JSX.Element[]>([]);
+  const [isClient, setIsClient] = useState(false);
 
   useEffect(() => {
-    const generatePetals = () => {
-      const newPetals = Array.from({ length: 25 }).map((_, i) => {
-        const style = {
-          left: `${Math.random() * 100}vw`,
-          top: '-20px',
-          animation: `fall-${i} ${10 + Math.random() * 10}s linear ${Math.random() * 10}s infinite`,
-          transform: `scale(${0.5 + Math.random() * 0.5}) rotate(${Math.random() * 360}deg)`,
-        };
-        return <Petal key={i} id={i} style={style} />;
-      });
-      setPetals(newPetals);
-    };
-
-    generatePetals();
+    setIsClient(true);
   }, []);
+
+  useEffect(() => {
+    if (isClient) {
+      const generatePetals = () => {
+        const newPetals = Array.from({ length: 25 }).map((_, i) => {
+          const style = {
+            left: `${Math.random() * 100}vw`,
+            top: '-20px',
+            animation: `fall-${i} ${10 + Math.random() * 10}s linear ${Math.random() * 10}s infinite`,
+            transform: `scale(${0.5 + Math.random() * 0.5}) rotate(${Math.random() * 360}deg)`,
+          };
+          return <Petal key={i} id={i} style={style} />;
+        });
+        setPetals(newPetals);
+      };
+
+      generatePetals();
+    }
+  }, [isClient]);
 
   return (
     <div className="fixed inset-0 -z-10 overflow-hidden pointer-events-none bg-background">

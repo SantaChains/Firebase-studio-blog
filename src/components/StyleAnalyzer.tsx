@@ -25,7 +25,7 @@ const initialState: FormState = {
   result: null,
   error: null,
   input: null,
-  timestamp: Date.now(),
+  timestamp: 0,
 };
 
 async function formAction(
@@ -59,7 +59,7 @@ export default function StyleAnalyzer({ onNewQuote }: StyleAnalyzerProps) {
   const [quote, setQuote] = useState('');
 
   useEffect(() => {
-    if (state.result?.isConsistent && state.input?.quote) {
+    if (state.result?.isConsistent && state.input?.quote && state.timestamp > 0) {
       onNewQuote({
         id: state.timestamp,
         quote: state.input.quote,
@@ -68,7 +68,7 @@ export default function StyleAnalyzer({ onNewQuote }: StyleAnalyzerProps) {
       });
       setQuote('');
     }
-  }, [state.timestamp]); // Use timestamp to detect new submissions
+  }, [state.timestamp, state.result, state.input, onNewQuote]);
 
   return (
     <Card className="w-full max-w-2xl mx-auto bg-white/30 backdrop-blur-sm border-primary/20 shadow-lg mb-12">
