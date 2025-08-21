@@ -8,32 +8,32 @@ export interface Quote {
 export const initialQuotes: Quote[] = [
   {
     id: 1,
-    author: 'Yasunari Kawabata',
+    author: 'Kawabata',
     hint: 'A chill, distant moon.',
   },
   {
     id: 2,
-    author: 'Yasunari Kawabata',
+    author: 'Kawabata',
     hint: 'The scent of rain on dry earth.',
   },
   {
     id: 3,
-    author: 'Yasunari Kawabata',
+    author: 'Kawabata',
     hint: 'Silence, broken by a single cicada.',
   },
   {
     id: 4,
-    author: 'Yasunari Kawabata',
+    author: 'Kawabata',
     hint: 'Velvet moss on an old stone.',
   },
   {
     id: 5,
-    author: 'Yasunari Kawabata',
+    author: 'Kawabata',
     hint: 'The fleeting warmth of tea.',
   },
   {
     id: 6,
-    author: 'Yasunari Kawabata',
+    author: 'Kawabata',
     hint: 'Shadows stretching in the late afternoon.',
   },
 ];

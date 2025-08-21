@@ -33,7 +33,7 @@ export default function Home() {
       if (mainContentRef.current) {
         const scrollTop = window.scrollY;
         // Apply a subtle parallax effect
-        mainContentRef.current.style.transform = `translateY(${scrollTop * 0.1}px)`;
+        mainContentRef.current.style.transform = `translateY(${scrollTop * 0.2}px)`;
       }
     };
     
@@ -50,10 +50,10 @@ export default function Home() {
       <AnimatedBackground />
       {/* Parallax container */}
       <div className="absolute top-0 left-0 w-full h-full" style={{ perspective: '1000px' }}>
-        <div ref={mainContentRef} className="relative z-10 transition-transform duration-75 ease-out">
+        <div ref={mainContentRef} className="relative z-10 transition-transform duration-100 ease-out">
           <header className="p-8 md:p-12">
-            <h1 className="text-3xl md:text-4xl font-headline font-bold text-foreground/80">
-              SantaChains
+            <h1 className="text-4xl md:text-5xl font-headline font-bold text-transparent bg-clip-text bg-gradient-to-br from-primary from-30% to-foreground/80">
+              Moonlit Echo
             </h1>
           </header>
 
